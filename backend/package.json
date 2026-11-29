@@ -13,12 +13,12 @@
     "format": "npx prettier --write src"
   },
   "dependencies": {
-    "@hono/node-server": "^2.1.7",
+    "@hono/node-server": "^2.1.8",
     "@hono/zod-validator": "^0.9.1",
     "@prisma/orm-postgres": "8.0.0-rc.14",
     "dotenv": "^18.0.7",
     "drizzle-orm": "^1.0.0-rc.4",
-    "hono": "^4.13.16",
+    "hono": "^4.13.17",
     "pg": "^8.23.1",
     "vitest": "^5.0.3",
     "zod": "^4.6.7"
@@ -28,12 +28,12 @@
     "@types/node": "^26.1.1",
     "@types/pg": "^8.23.1",
     "drizzle-kit": "^1.0.0-rc.4",
-    "eslint": "^10.12.0",
+    "eslint": "^10.16.0",
     "globals": "^17.13.0",
     "prettier": "^3.9.9",
     "prisma": "^8.0.0-rc.20",
     "tsx": "^4.23.15",
     "typescript": "^6.0.2",
-    "typescript-eslint": "^8.71.1"
+    "typescript-eslint": "^8.74.0"
   }
 }
