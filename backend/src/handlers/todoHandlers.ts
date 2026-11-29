@@ -1,5 +1,10 @@
 import type { Context } from "hono";
 import type { TodoUseCase } from "../usecase/todoUsecase";
+import type {
+  CreateTodoInput,
+  TodoIdParams,
+  UpdateTodoInput,
+} from "../validation/todoSchemas";
 
 export const createTodoHandlers = (todoUseCase: TodoUseCase) => {
   return {
@@ -11,23 +16,20 @@ export const createTodoHandlers = (todoUseCase: TodoUseCase) => {
         return c.json({ error: { message: "Failed to fetch todos" } }, 500);
       }
     },
-    createTodo: async (c: Context) => {
+    createTodo: async (c: Context, { title }: CreateTodoInput) => {
       try {
-        const { title } = await c.req.json<{ title: string }>();
-        if (!title || !title.trim()) {
-          return c.json({ error: { message: "Title is required" } }, 400);
-        }
-        const created = await todoUseCase.createTodo(title.trim());
+        const created = await todoUseCase.createTodo(title);
         return c.json(created, 201);
       } catch {
         return c.json({ error: { message: "Failed to add todo" } }, 500);
       }
     },
-    updateTodo: async (c: Context) => {
+    updateTodo: async (
+      c: Context,
+      { id }: TodoIdParams,
+      { completed }: UpdateTodoInput,
+    ) => {
       try {
-        const strId = await c.req.param("id");
-        const id = Number(strId);
-        const { completed } = await c.req.json();
         const updated = await todoUseCase.updateTodo(id, completed);
         if (updated) {
           return c.json(updated, 200);
@@ -38,10 +40,8 @@ export const createTodoHandlers = (todoUseCase: TodoUseCase) => {
         return c.json({ error: { message: "Failed to update todo" } }, 500);
       }
     },
-    deleteTodo: async (c: Context) => {
+    deleteTodo: async (c: Context, { id }: TodoIdParams) => {
       try {
-        const strId = await c.req.param("id");
-        const id = Number(strId);
         const deleted = await todoUseCase.deleteTodo(id);
         if (deleted) {
           return c.body(null, 204);
