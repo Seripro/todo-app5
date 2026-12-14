@@ -15,6 +15,7 @@ export const createApp = () => {
       origin: allowedOrigin,
       allowMethods: ["GET", "POST", "DELETE", "OPTIONS", "PATCH"],
       allowHeaders: ["Content-Type"],
+      credentials: true,
     }),
   );
 
