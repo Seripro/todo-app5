@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { createTodoRoutes } from "./routes/todoRoutes";
 import { todoUseCase } from "./container";
+import { auth } from "./lib/auth";
 
 export const createApp = () => {
   const allowedOrigin = process.env.FRONTEND_URL || "http://localhost:5173";
@@ -16,6 +17,8 @@ export const createApp = () => {
       allowHeaders: ["Content-Type"],
     }),
   );
+
+  app.all("/api/auth/*", (c) => auth.handler(c.req.raw));
 
   app.get("/", (c) => c.text("Hello Hono!"));
   app.route("/api/todos", createTodoRoutes(todoUseCase));
