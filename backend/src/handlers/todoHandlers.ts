@@ -28,12 +28,13 @@ export const createTodoHandlers = (todoUseCase: TodoUseCase) => {
       }
     },
     updateTodo: async (
-      c: Context,
+      c: Context<Env>,
       { id }: TodoIdParams,
       { completed }: UpdateTodoInput,
     ) => {
       try {
-        const updated = await todoUseCase.updateTodo(id, completed);
+        const user = c.get("user");
+        const updated = await todoUseCase.updateTodo(id, user.id, completed);
         if (updated) {
           return c.json(updated, 200);
         } else {

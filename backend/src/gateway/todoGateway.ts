@@ -21,8 +21,12 @@ export class TodoGateway implements TodoPort {
     return todo;
   }
 
-  async updateTodo(id: number, completed: boolean): Promise<Todo | null> {
-    const todo = await this.driver.updateTodo(id, completed);
+  async updateTodo(
+    id: number,
+    userId: string,
+    completed: boolean,
+  ): Promise<Todo | null> {
+    const todo = await this.driver.updateTodo(id, userId, completed);
     return todo;
   }
 

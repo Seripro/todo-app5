@@ -2,7 +2,7 @@ import type { Todo } from "../domain/todo";
 import { db } from "../drizzle/client";
 import { todosTable } from "../drizzle/schema";
 import type { TodoDriver } from "./todoDriver";
-import { asc, eq } from "drizzle-orm";
+import { and, asc, eq } from "drizzle-orm";
 
 export class DrizzleDriver implements TodoDriver {
   async getTodos(userId: string): Promise<Todo[]> {
@@ -38,20 +38,25 @@ export class DrizzleDriver implements TodoDriver {
     };
   }
 
-  async updateTodo(id: number, completed: boolean): Promise<Todo | null> {
+  async updateTodo(
+    id: number,
+    userId: string,
+    completed: boolean,
+  ): Promise<Todo | null> {
     const updated = await db
       .update(todosTable)
       .set({
         completed: completed,
         updatedAt: new Date(),
       })
-      .where(eq(todosTable.id, id))
+      .where(and(eq(todosTable.id, id), eq(todosTable.userId, userId)))
       .returning();
 
     const todo = updated[0];
     if (!todo) return null;
     return {
       id: todo.id,
+      userId: todo.userId,
       title: todo.title,
       completed: todo.completed,
       createdAt: todo.createdAt.toISOString(),
