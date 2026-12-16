@@ -1,9 +1,14 @@
 import { describe, expect, test, vi } from "vitest";
+import { Hono } from "hono";
 import { createTodoRoutes } from "../routes/todoRoutes";
 import type { TodoUseCase } from "../usecase/todoUsecase";
+import type { Env } from "../middleware/session";
+
+const userId = "test-user-1";
 
 const todo = {
   id: 1,
+  userId,
   title: "Read",
   completed: false,
   createdAt: "2026-10-05T00:00:00.000Z",
@@ -17,7 +22,22 @@ const createRouter = () => {
     deleteTodo: vi.fn().mockResolvedValue(todo),
   } as unknown as TodoUseCase;
 
-  return { router: createTodoRoutes(todoUseCase), todoUseCase };
+  const router = new Hono<Env>();
+  router.use("*", async (c, next) => {
+    c.set("user", {
+      id: userId,
+      name: "Test User",
+      email: "test@example.com",
+      emailVerified: false,
+      image: null,
+      createdAt: new Date("2026-10-05T00:00:00.000Z"),
+      updatedAt: new Date("2026-10-05T00:00:00.000Z"),
+    });
+    await next();
+  });
+  router.route("/", createTodoRoutes(todoUseCase));
+
+  return { router, todoUseCase };
 };
 
 describe("todo routes input validation", () => {
@@ -42,7 +62,7 @@ describe("todo routes input validation", () => {
     });
 
     expect(response.status).toBe(201);
-    expect(todoUseCase.createTodo).toHaveBeenCalledWith("Read");
+    expect(todoUseCase.createTodo).toHaveBeenCalledWith("test-user-1", "Read");
   });
 
   test("rejects a non-numeric todo id", async () => {

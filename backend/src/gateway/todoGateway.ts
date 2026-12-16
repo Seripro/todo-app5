@@ -5,28 +5,33 @@ import type { TodoPort } from "../usecase/port/todoPort";
 export class TodoGateway implements TodoPort {
   constructor(private readonly driver: TodoDriver) {}
 
-  async getTodos(): Promise<Todo[]> {
-    const todos = await this.driver.getTodos();
+  async getTodos(userId: string): Promise<Todo[]> {
+    const todos = await this.driver.getTodos(userId);
     return todos.map((todo) => ({
       id: todo.id,
+      userId: todo.userId,
       title: todo.title,
       completed: todo.completed,
       createdAt: todo.createdAt,
     }));
   }
 
-  async createTodo(title: string): Promise<Todo> {
-    const todo = await this.driver.createTodo(title);
+  async createTodo(userId: string, title: string): Promise<Todo> {
+    const todo = await this.driver.createTodo(userId, title);
     return todo;
   }
 
-  async updateTodo(id: number, completed: boolean): Promise<Todo | null> {
-    const todo = await this.driver.updateTodo(id, completed);
+  async updateTodo(
+    id: number,
+    userId: string,
+    completed: boolean,
+  ): Promise<Todo | null> {
+    const todo = await this.driver.updateTodo(id, userId, completed);
     return todo;
   }
 
-  async deleteTodo(id: number): Promise<Todo | null> {
-    const todo = await this.driver.deleteTodo(id);
+  async deleteTodo(id: number, userId: string): Promise<Todo | null> {
+    const todo = await this.driver.deleteTodo(id, userId);
     return todo;
   }
 }

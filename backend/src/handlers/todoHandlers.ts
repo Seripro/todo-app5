@@ -5,32 +5,36 @@ import type {
   TodoIdParams,
   UpdateTodoInput,
 } from "../validation/todoSchemas";
+import type { Env } from "../middleware/session";
 
 export const createTodoHandlers = (todoUseCase: TodoUseCase) => {
   return {
-    getTodos: async (c: Context) => {
+    getTodos: async (c: Context<Env>) => {
       try {
-        const todos = await todoUseCase.getTodos();
+        const user = c.get("user");
+        const todos = await todoUseCase.getTodos(user.id);
         return c.json(todos);
       } catch {
         return c.json({ error: { message: "Failed to fetch todos" } }, 500);
       }
     },
-    createTodo: async (c: Context, { title }: CreateTodoInput) => {
+    createTodo: async (c: Context<Env>, { title }: CreateTodoInput) => {
       try {
-        const created = await todoUseCase.createTodo(title);
+        const user = c.get("user");
+        const created = await todoUseCase.createTodo(user.id, title);
         return c.json(created, 201);
       } catch {
         return c.json({ error: { message: "Failed to add todo" } }, 500);
       }
     },
     updateTodo: async (
-      c: Context,
+      c: Context<Env>,
       { id }: TodoIdParams,
       { completed }: UpdateTodoInput,
     ) => {
       try {
-        const updated = await todoUseCase.updateTodo(id, completed);
+        const user = c.get("user");
+        const updated = await todoUseCase.updateTodo(id, user.id, completed);
         if (updated) {
           return c.json(updated, 200);
         } else {
@@ -40,9 +44,10 @@ export const createTodoHandlers = (todoUseCase: TodoUseCase) => {
         return c.json({ error: { message: "Failed to update todo" } }, 500);
       }
     },
-    deleteTodo: async (c: Context, { id }: TodoIdParams) => {
+    deleteTodo: async (c: Context<Env>, { id }: TodoIdParams) => {
       try {
-        const deleted = await todoUseCase.deleteTodo(id);
+        const user = c.get("user");
+        const deleted = await todoUseCase.deleteTodo(id, user.id);
         if (deleted) {
           return c.body(null, 204);
         } else {

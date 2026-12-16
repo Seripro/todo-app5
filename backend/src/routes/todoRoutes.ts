@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import { zValidator } from "@hono/zod-validator";
 import { createTodoHandlers } from "../handlers/todoHandlers";
 import { TodoUseCase } from "../usecase/todoUsecase";
+import type { Env } from "../middleware/session";
 import {
   createTodoSchema,
   todoIdParamSchema,
@@ -9,7 +10,7 @@ import {
 } from "../validation/todoSchemas";
 
 export const createTodoRoutes = (todoUseCase: TodoUseCase) => {
-  const router = new Hono();
+  const router = new Hono<Env>();
   const handlers = createTodoHandlers(todoUseCase);
   router.get("/", handlers.getTodos);
   router.post(
