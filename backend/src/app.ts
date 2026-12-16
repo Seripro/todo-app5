@@ -20,7 +20,7 @@ export const createApp = () => {
     }),
   );
 
-  app.use("/api/*", sessionMiddleware);
+  app.use("/api/todos/*", sessionMiddleware);
 
   app.all("/api/auth/*", (c) => auth.handler(c.req.raw));
 
