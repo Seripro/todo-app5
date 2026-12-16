@@ -4,11 +4,12 @@ import type { TodoPort } from "./port/todoPort";
 export class TodoUseCase {
   constructor(private readonly todoPort: TodoPort) {}
 
-  async getTodos(): Promise<Todo[]> {
-    const todos = await this.todoPort.getTodos();
+  async getTodos(userId: string): Promise<Todo[]> {
+    const todos = await this.todoPort.getTodos(userId);
 
     return todos.map((todo) => ({
       id: todo.id,
+      userId: todo.userId,
       title: todo.title,
       completed: todo.completed,
       createdAt: todo.createdAt,

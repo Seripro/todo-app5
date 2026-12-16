@@ -5,13 +5,15 @@ import type { TodoDriver } from "./todoDriver";
 import { asc, eq } from "drizzle-orm";
 
 export class DrizzleDriver implements TodoDriver {
-  async getTodos(): Promise<Todo[]> {
+  async getTodos(userId: string): Promise<Todo[]> {
     const drizzleTodos = await db
       .select()
       .from(todosTable)
+      .where(eq(todosTable.userId, userId))
       .orderBy(asc(todosTable.createdAt));
     const todos = drizzleTodos.map((todo) => ({
       id: todo.id,
+      userId: todo.userId,
       title: todo.title,
       completed: todo.completed,
       createdAt: todo.createdAt.toISOString(),

@@ -5,12 +5,14 @@ import type {
   TodoIdParams,
   UpdateTodoInput,
 } from "../validation/todoSchemas";
+import type { Env } from "../middleware/session";
 
 export const createTodoHandlers = (todoUseCase: TodoUseCase) => {
   return {
-    getTodos: async (c: Context) => {
+    getTodos: async (c: Context<Env>) => {
       try {
-        const todos = await todoUseCase.getTodos();
+        const user = c.get("user");
+        const todos = await todoUseCase.getTodos(user.id);
         return c.json(todos);
       } catch {
         return c.json({ error: { message: "Failed to fetch todos" } }, 500);

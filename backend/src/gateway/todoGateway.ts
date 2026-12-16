@@ -5,10 +5,11 @@ import type { TodoPort } from "../usecase/port/todoPort";
 export class TodoGateway implements TodoPort {
   constructor(private readonly driver: TodoDriver) {}
 
-  async getTodos(): Promise<Todo[]> {
-    const todos = await this.driver.getTodos();
+  async getTodos(userId: string): Promise<Todo[]> {
+    const todos = await this.driver.getTodos(userId);
     return todos.map((todo) => ({
       id: todo.id,
+      userId: todo.userId,
       title: todo.title,
       completed: todo.completed,
       createdAt: todo.createdAt,
