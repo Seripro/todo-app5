@@ -44,9 +44,10 @@ export const createTodoHandlers = (todoUseCase: TodoUseCase) => {
         return c.json({ error: { message: "Failed to update todo" } }, 500);
       }
     },
-    deleteTodo: async (c: Context, { id }: TodoIdParams) => {
+    deleteTodo: async (c: Context<Env>, { id }: TodoIdParams) => {
       try {
-        const deleted = await todoUseCase.deleteTodo(id);
+        const user = c.get("user");
+        const deleted = await todoUseCase.deleteTodo(id, user.id);
         if (deleted) {
           return c.body(null, 204);
         } else {

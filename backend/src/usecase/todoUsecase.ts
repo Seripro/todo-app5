@@ -30,8 +30,8 @@ export class TodoUseCase {
     return todo;
   }
 
-  async deleteTodo(id: number): Promise<Todo | null> {
-    const todo = await this.todoPort.deleteTodo(id);
+  async deleteTodo(id: number, userId: string): Promise<Todo | null> {
+    const todo = await this.todoPort.deleteTodo(id, userId);
     return todo;
   }
 }

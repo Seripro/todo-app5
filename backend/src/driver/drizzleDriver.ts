@@ -63,16 +63,17 @@ export class DrizzleDriver implements TodoDriver {
     };
   }
 
-  async deleteTodo(id: number): Promise<Todo | null> {
+  async deleteTodo(id: number, userId: string): Promise<Todo | null> {
     const deleted = await db
       .delete(todosTable)
-      .where(eq(todosTable.id, id))
+      .where(and(eq(todosTable.id, id), eq(todosTable.userId, userId)))
       .returning();
 
     const todo = deleted[0];
     if (!todo) return null;
     return {
       id: todo.id,
+      userId: todo.userId,
       title: todo.title,
       completed: todo.completed,
       createdAt: todo.createdAt.toISOString(),

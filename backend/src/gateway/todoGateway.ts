@@ -30,8 +30,8 @@ export class TodoGateway implements TodoPort {
     return todo;
   }
 
-  async deleteTodo(id: number): Promise<Todo | null> {
-    const todo = await this.driver.deleteTodo(id);
+  async deleteTodo(id: number, userId: string): Promise<Todo | null> {
+    const todo = await this.driver.deleteTodo(id, userId);
     return todo;
   }
 }

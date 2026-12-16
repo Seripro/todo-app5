@@ -8,5 +8,5 @@ export interface TodoDriver {
     userId: string,
     completed: boolean,
   ): Promise<Todo | null>;
-  deleteTodo(id: number): Promise<Todo | null>;
+  deleteTodo(id: number, userId: string): Promise<Todo | null>;
 }
