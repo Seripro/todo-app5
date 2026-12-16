@@ -21,8 +21,9 @@ export class DrizzleDriver implements TodoDriver {
     return todos;
   }
 
-  async createTodo(title: string): Promise<Todo> {
+  async createTodo(userId: string, title: string): Promise<Todo> {
     const newTodo = {
+      userId: userId,
       title: title,
       completed: false,
       createdAt: new Date(),
@@ -30,6 +31,7 @@ export class DrizzleDriver implements TodoDriver {
     const created = await db.insert(todosTable).values(newTodo).returning();
     return {
       id: created[0].id,
+      userId: created[0].userId,
       title: created[0].title,
       completed: created[0].completed,
       createdAt: created[0].createdAt.toISOString(),

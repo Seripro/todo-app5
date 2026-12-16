@@ -18,9 +18,10 @@ export const createTodoHandlers = (todoUseCase: TodoUseCase) => {
         return c.json({ error: { message: "Failed to fetch todos" } }, 500);
       }
     },
-    createTodo: async (c: Context, { title }: CreateTodoInput) => {
+    createTodo: async (c: Context<Env>, { title }: CreateTodoInput) => {
       try {
-        const created = await todoUseCase.createTodo(title);
+        const user = c.get("user");
+        const created = await todoUseCase.createTodo(user.id, title);
         return c.json(created, 201);
       } catch {
         return c.json({ error: { message: "Failed to add todo" } }, 500);

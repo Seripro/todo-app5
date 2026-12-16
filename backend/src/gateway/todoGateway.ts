@@ -16,8 +16,8 @@ export class TodoGateway implements TodoPort {
     }));
   }
 
-  async createTodo(title: string): Promise<Todo> {
-    const todo = await this.driver.createTodo(title);
+  async createTodo(userId: string, title: string): Promise<Todo> {
+    const todo = await this.driver.createTodo(userId, title);
     return todo;
   }
 

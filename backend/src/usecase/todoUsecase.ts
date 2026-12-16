@@ -16,8 +16,8 @@ export class TodoUseCase {
     }));
   }
 
-  async createTodo(title: string): Promise<Todo> {
-    const todo = await this.todoPort.createTodo(title);
+  async createTodo(userId: string, title: string): Promise<Todo> {
+    const todo = await this.todoPort.createTodo(userId, title);
     return todo;
   }
 
