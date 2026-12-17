@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router";
 import "./App.css";
 import { GuestRoute } from "./routes/GuestRoute";
 import { SignUp } from "./pages/SignUp";
