@@ -14,12 +14,16 @@ export const Login = () => {
   return (
     <>
       <h1>ログイン</h1>
+      <label htmlFor="email">メールアドレス</label>
       <input
+        id="email"
         type="email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
       />
+      <label htmlFor="password">パスワード</label>
       <input
+        id="password"
         type="password"
         value={password}
         onChange={(e) => setPassword(e.target.value)}

@@ -16,17 +16,23 @@ export const SignUp = () => {
   return (
     <>
       <h1>新規登録</h1>
+      <label htmlFor="name">名前</label>
       <input
+        id="name"
         type="text"
         value={name}
         onChange={(e) => setName(e.target.value)}
       />
+      <label htmlFor="email">メールアドレス</label>
       <input
+        id="email"
         type="email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
       />
+      <label htmlFor="password">パスワード</label>
       <input
+        id="password"
         type="password"
         value={password}
         onChange={(e) => setPassword(e.target.value)}
