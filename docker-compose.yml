@@ -2,6 +2,8 @@ services:
   client:
     build: ./frontend
     container_name: my-container
+    environment:
+      - VITE_API_URL=${VITE_API_URL}
     ports:
       - "5173:5173"
     depends_on:
@@ -13,7 +15,10 @@ services:
   api:
     build: ./backend
     environment:
-      DATABASE_URL: postgresql://user:password@db:5432/mydatabase
+      - BETTER_AUTH_URL=${BETTER_AUTH_URL}
+      - BETTER_AUTH_SECRET=${BETTER_AUTH_SECRET}
+      - DATABASE_URL=${DATABASE_URL}
+      - FRONTEND_URL=${FRONTEND_URL}
     container_name: api
     ports:
       - "3000:3000"

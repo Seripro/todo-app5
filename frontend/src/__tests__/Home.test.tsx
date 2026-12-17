@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import App from "../App";
+import Home from "../pages/Home";
 import { createTodo, deleteTodo, getTodos, updateTodo } from "../api/todoApi";
 
 vi.mock("../api/todoApi.ts", () => ({
@@ -58,14 +58,14 @@ beforeEach(() => {
 
 describe("App.tsxのテスト", () => {
   test("todoの入力欄がある", async () => {
-    render(<App />);
+    render(<Home />);
     const input = await screen.findByPlaceholderText("タイトル");
     expect(input).toBeDefined();
   });
 });
 describe("Todoの取得", () => {
   test("Todoが表示されている", async () => {
-    render(<App />);
+    render(<Home />);
     const title1 = await screen.findByText("勉強");
     const title2 = await screen.findByText("洗濯");
     expect(title1).toBeDefined();
@@ -74,14 +74,14 @@ describe("Todoの取得", () => {
   test("Todoの取得に失敗する", async () => {
     // ここのテストケースだけgetTodosのモックを書き換える
     vi.mocked(getTodos).mockRejectedValue(new Error("Failed to fetch todos"));
-    render(<App />);
+    render(<Home />);
     const error = await screen.findByText("Failed to fetch todos");
     expect(error).toBeDefined();
   });
 });
 describe("Todoの登録", () => {
   test("Todoの登録が成功する", async () => {
-    render(<App />);
+    render(<Home />);
     const user = userEvent.setup();
     const input = await screen.findByPlaceholderText("タイトル");
     await user.type(input, "宿題");
@@ -97,7 +97,7 @@ describe("Todoの登録", () => {
   });
   test("Todoの登録に失敗する", async () => {
     vi.mocked(createTodo).mockRejectedValue(new Error("Failed to add todo"));
-    render(<App />);
+    render(<Home />);
 
     const user = userEvent.setup();
     const input = await screen.findByPlaceholderText("タイトル");
@@ -109,7 +109,7 @@ describe("Todoの登録", () => {
     expect(dbError).toBeDefined();
   });
   test("タイトルが空の場合、エラーメッセージが表示される", async () => {
-    render(<App />);
+    render(<Home />);
 
     const user = userEvent.setup();
     const button = await screen.findByText("追加");
@@ -121,7 +121,7 @@ describe("Todoの登録", () => {
 });
 describe("Todoの更新", () => {
   test("Todoの更新に成功する", async () => {
-    render(<App />);
+    render(<Home />);
     const user = userEvent.setup();
     const checkbox = (await screen.findAllByRole(
       "checkbox",
@@ -135,7 +135,7 @@ describe("Todoの更新", () => {
   });
   test("Todoの更新に失敗する", async () => {
     vi.mocked(updateTodo).mockRejectedValue(new Error("Failed to update todo"));
-    render(<App />);
+    render(<Home />);
     const user = userEvent.setup();
     const checkbox = (await screen.findAllByRole(
       "checkbox",
@@ -147,7 +147,7 @@ describe("Todoの更新", () => {
 });
 describe("Todoの削除", () => {
   test("Todoの削除に成功する", async () => {
-    render(<App />);
+    render(<Home />);
     const user = userEvent.setup();
     const buttons = await screen.findAllByRole("button", { name: "削除" });
     await user.click(buttons[0]);
@@ -158,7 +158,7 @@ describe("Todoの削除", () => {
   });
   test("Todoの削除に失敗する", async () => {
     vi.mocked(deleteTodo).mockRejectedValue(new Error("Failed to delete todo"));
-    render(<App />);
+    render(<Home />);
     const user = userEvent.setup();
     const buttons = await screen.findAllByRole("button", { name: "削除" });
     await user.click(buttons[0]);
