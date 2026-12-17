@@ -1,0 +1,30 @@
+import { useState } from "react";
+import { authClient } from "../lib/auth-client";
+
+export const Login = () => {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const handleClick = async () => {
+    await authClient.signIn.email({
+      email,
+      password,
+      callbackURL: "/home",
+    });
+  };
+  return (
+    <>
+      <h1>ログイン</h1>
+      <input
+        type="email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+      />
+      <input
+        type="password"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+      />
+      <button onClick={handleClick}>ログイン</button>
+    </>
+  );
+};
