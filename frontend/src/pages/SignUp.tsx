@@ -32,6 +32,7 @@ export const SignUp = () => {
         onChange={(e) => setPassword(e.target.value)}
       />
       <button onClick={handleClick}>登録</button>
+      <a href="/login">ログインはこちら</a>
     </>
   );
 };

@@ -25,6 +25,7 @@ export const Login = () => {
         onChange={(e) => setPassword(e.target.value)}
       />
       <button onClick={handleClick}>ログイン</button>
+      <a href="/signup">新規登録はこちら</a>
     </>
   );
 };
